@@ -1,0 +1,196 @@
+/* ============================================================
+   contact.css — Aloqa sahifasi stillari
+============================================================ */
+
+#contact {
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-wrapper {
+  width: 100%;
+  max-width: 640px;
+  text-align: center;
+}
+
+.contact-wrapper h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin-bottom: .8rem;
+  opacity: 0;
+}
+
+.contact-sub {
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+}
+
+/* ---- Form ---- */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  opacity: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group { position: relative; }
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, .06);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: .9rem 1.1rem;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: .9rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  resize: none;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--muted); }
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, .1);
+}
+
+.form-group textarea { height: 130px; }
+
+.form-submit {
+  width: 100%;
+  padding: .9rem;
+  background: linear-gradient(135deg, var(--pink), #c020c0);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(255, 45, 120, .3);
+}
+
+.form-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 40px rgba(255, 45, 120, .55);
+}
+
+/* ---- Social icons ---- */
+.social-row {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 2.5rem;
+  opacity: 0;
+}
+
+.social-link {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: var(--transition);
+  backdrop-filter: blur(8px);
+}
+
+.social-link svg { transition: transform .3s ease; }
+.social-link:hover svg { transform: scale(1.2); }
+
+/* Per-platform colors */
+.sl-tg { color: #29b6f6; }
+.sl-gh { color: #e0e0e0; }
+.sl-ig { color: #e1306c; }
+.sl-li { color: #0a66c2; }
+.sl-em { color: var(--cyan); }
+
+.sl-tg:hover { border-color: #29b6f6; box-shadow: 0 0 20px rgba(41,182,246,.45);  transform: translateY(-3px); }
+.sl-gh:hover { border-color: #e0e0e0; box-shadow: 0 0 20px rgba(200,200,200,.3); transform: translateY(-3px); }
+.sl-ig:hover { border-color: #e1306c; box-shadow: 0 0 20px rgba(225,48,108,.45);  transform: translateY(-3px); }
+.sl-li:hover { border-color: #0a66c2; box-shadow: 0 0 20px rgba(10,102,194,.45);  transform: translateY(-3px); }
+.sl-em:hover { border-color: var(--cyan); box-shadow: 0 0 20px rgba(0,229,255,.4); transform: translateY(-3px); }
+
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* New social icons */
+.sl-yt  { color: #ff0000; }
+.sl-yt:hover  { background: rgba(255,0,0,.12);   box-shadow: 0 0 22px rgba(255,0,0,.35); }
+.sl-dc  { color: #5865f2; }
+.sl-dc:hover  { background: rgba(88,101,242,.12); box-shadow: 0 0 22px rgba(88,101,242,.4); }
+.sl-st  { color: #c7d5e0; }
+.sl-st:hover  { background: rgba(199,213,224,.1);  box-shadow: 0 0 22px rgba(199,213,224,.3); }
+.sl-ep  { color: #aaaaaa; }
+.sl-ep:hover  { background: rgba(200,200,200,.1);  box-shadow: 0 0 22px rgba(200,200,200,.25); }
+
+/* Form notice */
+.form-notice {
+  font-size: .75rem;
+  color: var(--muted);
+  background: rgba(0,229,255,.05);
+  border: 1px solid rgba(0,229,255,.12);
+  border-radius: 10px;
+  padding: .6rem 1rem;
+  text-align: center;
+  letter-spacing: .3px;
+}
+
+/* Social row — wrap on mobile */
+.social-row {
+  flex-wrap: wrap;
+  gap: .75rem !important;
+  justify-content: center;
+}
+
+/* ---- Mavzu select ---- */
+.form-select {
+  width: 100%;
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: .88rem;
+  padding: .9rem 1.1rem;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color .25s ease, box-shadow .25s ease;
+  /* arrow icon */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300e5ff' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.1rem center;
+  padding-right: 2.5rem;
+}
+.form-select:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(0,229,255,.12);
+}
+.form-select option {
+  background: #0d0d18;
+  color: var(--white);
+  padding: .5rem;
+}
+.form-select option[value=""][disabled] {
+  color: var(--muted);
+}

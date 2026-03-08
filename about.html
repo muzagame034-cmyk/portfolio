@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Men Haqimda</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="about.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    window.GALAXY_CONFIG = {
+      entryX:-10, entryY:5, entryZ:14,
+      startX:-3, startY:2, startZ:7,
+      targetX:-3, targetY:2, targetZ:7,
+    };
+  </script>
+</head>
+<body>
+
+  <div id="loader">
+    <div class="loader-text">Yuklanmoqda...</div>
+    <div class="loader-line-wrap"><div class="loader-line-fill"></div></div>
+  </div>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="grain"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="wrapper">
+    <nav id="navbar">
+      <a class="nav-logo" href="index.html">✦ Portfolio</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Bosh sahifa</a></li>
+        <li><a href="about.html">Men haqimda</a></li>
+        <li><a href="projects.html">Loyihalar</a></li>
+        <li><a href="games.html">O'yinlar</a></li>
+        <li><a href="contact.html">Aloqa</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <section id="about">
+      <div class="section-inner about-grid">
+
+        <!-- ===== HOLOGRAPHIC ID CARD ===== -->
+        <div class="about-visual">
+          <div class="avatar-card">
+            <div class="avatar-id-card">
+              <div class="id-scan"></div>
+              <div class="id-card-header">
+                <span class="id-card-label">✦ Dev Card</span>
+                <span class="id-card-id">#001 · 2025</span>
+              </div>
+
+              <!-- Photo upload area -->
+              <div class="avatar-photo-wrap" id="avatarWrap">
+                <div class="avatar-photo" id="avatarPhoto">
+                  <img id="avatarImg" src="" alt="" style="display:none; width:100%; height:100%; object-fit:cover; border-radius:50%;"/>
+                  <span id="avatarEmoji">🧑‍💻</span>
+                  <div class="avatar-upload-hint" id="uploadHint">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span>Rasm qo'yish</span>
+                  </div>
+                </div>
+                <input type="file" id="avatarInput" accept="image/*" style="display:none"/>
+              </div>
+
+              <div class="id-card-name">
+                <h3>Muzaffar</h3>
+                <p>Junior Web Developer</p>
+              </div>
+              <div class="id-status">
+                <span class="status-dot"></span>
+                Ochiq ishlarga tayyor
+              </div>
+              <div class="id-stats">
+                <div class="id-stat"><span class="id-stat-num">1+</span><span class="id-stat-lbl">Yil</span></div>
+                <div class="id-stat"><span class="id-stat-num">10+</span><span class="id-stat-lbl">Loyiha</span></div>
+                <div class="id-stat"><span class="id-stat-num">5+</span><span class="id-stat-lbl">Mijoz</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== TEXT SIDE ===== -->
+        <div class="about-text">
+          <p class="section-tag">Men Haqimda</p>
+          <h2>Junior <span style="color:var(--pink)">Dasturchi</span></h2>
+          <p>
+            Salom! Men Muzaffar — junior dasturchi. Hali o'rganish yo'lidaman,
+            lekin har kuni yangi narsalarni kashf etishdan zavqlanaman.
+          </p>
+          <p>
+            Three.js, GSAP va React bilan ishlashni yaqinda o'rgandim.
+            Hali yo'lim uzoq, lekin har bir qadamda yangi tajriba to'planmoqda.
+          </p>
+          <p>
+            Kelajakda full-stack dasturchi bo'lish va o'z startupimni ochish
+            orzimdagi maqsad.
+          </p>
+          <div class="skills-row">
+            <span class="skill-pill">Three.js</span>
+            <span class="skill-pill">React</span>
+            <span class="skill-pill">Node.js</span>
+            <span class="skill-pill">GSAP</span>
+            <span class="skill-pill">TypeScript</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">WebGL</span>
+            <span class="skill-pill">PostgreSQL</span>
+            <span class="skill-pill">Git</span>
+            <span class="skill-pill">Figma</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 <span>Portfolio</span> — Fikrlash bilan yaratilgan! 🚀</p>
+    </footer>
+  </div>
+
+  <script src="galaxy.js"></script>
+  <script src="main.js"></script>
+  <script>
+    // Avatar upload
+    const wrap = document.getElementById('avatarWrap');
+    const input = document.getElementById('avatarInput');
+    const img   = document.getElementById('avatarImg');
+    const emoji = document.getElementById('avatarEmoji');
+    wrap.addEventListener('click', () => input.click());
+    input.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        img.src = ev.target.result;
+        img.style.display = 'block';
+        emoji.style.display = 'none';
+        document.getElementById('uploadHint').style.opacity = '0';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function initPageAnimations() {
+      gsap.registerPlugin(ScrollTrigger);
+      const tl = gsap.timeline({ defaults:{ ease:'power3.out' } });
+      tl.fromTo('.about-visual',   { opacity:0, x:-60 }, { opacity:1, x:0, duration:1.2, delay:.2 })
+        .fromTo('.section-tag',    { opacity:0, y:16  }, { opacity:1, y:0, duration:.7 }, '-=.8')
+        .fromTo('.about-text h2',  { opacity:0, y:38  }, { opacity:1, y:0, duration:.9 }, '-=.5')
+        .fromTo('.about-text p',   { opacity:0, y:26  }, { opacity:1, y:0, duration:.8, stagger:.12 }, '-=.6')
+        .fromTo('.skills-row',     { opacity:0, y:18  }, { opacity:1, y:0, duration:.8 }, '-=.4');
+    }
+  </script>
+  <!-- ===== MUSIC PLAYER ===== -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <div id="music-player">
+    <div class="music-tab" id="musicTab" title="Musiqa">
+      <div class="music-bars">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="music-tab-icon">🎵</span>
+      <span class="music-tab-label">Music</span>
+    </div>
+    <div class="music-panel">
+      <div class="music-panel-title">Moog City 2</div>
+      <div class="music-panel-artist">♪ Minecraft Volume Beta</div>
+      <div class="music-progress-wrap" id="progressWrap" style="cursor:pointer">
+        <div class="music-progress-fill" id="musicProgress"></div>
+      </div>
+      <div class="music-controls">
+        <button class="music-btn" id="musicPlayBtn">▶</button>
+        <div class="music-vol-wrap">
+          <span class="music-vol-icon">🔈</span>
+          <input type="range" class="music-vol-slider" id="musicVol" min="0" max="100" value="40"/>
+          <span class="music-vol-icon">🔊</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    const audio    = document.getElementById('bgAudio');
+    const playerEl = document.getElementById('music-player');
+    const tabEl    = document.getElementById('musicTab');
+    const playBtn  = document.getElementById('musicPlayBtn');
+    const volSlider= document.getElementById('musicVol');
+    const progress = document.getElementById('musicProgress');
+    const progWrap = document.getElementById('progressWrap');
+
+    audio.volume = 0.4;
+    let playing = false;
+
+    function togglePlay() {
+      if (playing) {
+        audio.pause();
+        playing = false;
+        playerEl.classList.remove('playing');
+        playBtn.textContent = '▶';
+      } else {
+        audio.play().then(() => {
+          playing = true;
+          playerEl.classList.add('playing');
+          playBtn.textContent = '⏸';
+        }).catch(()=>{});
+      }
+    }
+
+    tabEl.addEventListener('click', togglePlay);
+    playBtn.addEventListener('click', function(e){ e.stopPropagation(); togglePlay(); });
+
+    volSlider.addEventListener('input', function(){
+      audio.volume = parseInt(this.value) / 100;
+    });
+
+    // Progress bar
+    audio.addEventListener('timeupdate', function(){
+      if (audio.duration) {
+        progress.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      }
+    });
+
+    // Click on progress bar — seek
+    progWrap.addEventListener('click', function(e){
+      const rect = progWrap.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      if (audio.duration) audio.currentTime = ratio * audio.duration;
+    });
+  })();
+  </script>
+</body>

@@ -1,0 +1,508 @@
+/* ============================================================
+   games.css — Spotlight + Neon Frame dizayn
+============================================================ */
+
+#games {
+  flex-direction: column;
+  align-items: center;
+  padding: 6rem 6% 5rem;
+  gap: 0;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  width: 100%;
+  max-width: 1100px;
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  opacity: 0;
+  margin-bottom: 1.8rem;
+}
+
+/* ---- Janr rank badgelari ---- */
+.game-ranks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  justify-content: center;
+  margin-top: .5rem;
+}
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .4rem 1rem;
+  border-radius: 50px;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  border: 1px solid;
+  opacity: 0;
+  transition: transform .3s ease, box-shadow .3s ease;
+  cursor: default;
+}
+.rank-badge:hover { transform: translateY(-2px); }
+.rank-badge .rank-icon { font-size: 1rem; }
+.rank-horror  { color: #ff4444; border-color: rgba(255,68,68,.3);  background: rgba(255,68,68,.08); }
+.rank-horror:hover  { box-shadow: 0 4px 20px rgba(255,68,68,.3); }
+.rank-puzzle  { color: #bf00ff; border-color: rgba(191,0,255,.3);  background: rgba(191,0,255,.08); }
+.rank-puzzle:hover  { box-shadow: 0 4px 20px rgba(191,0,255,.3); }
+.rank-indie   { color: #00e5ff; border-color: rgba(0,229,255,.3);  background: rgba(0,229,255,.08); }
+.rank-indie:hover   { box-shadow: 0 4px 20px rgba(0,229,255,.3); }
+.rank-casual  { color: #ffcc00; border-color: rgba(255,204,0,.3);  background: rgba(255,204,0,.08); }
+.rank-casual:hover  { box-shadow: 0 4px 20px rgba(255,204,0,.3); }
+
+/* ---- In-game ranks ---- */
+.ingame-ranks-section {
+  margin-top: 1.8rem;
+  opacity: 0;
+}
+.ingame-ranks-label {
+  font-size: .7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+.ingame-ranks-row {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   STEAM ACHIEVEMENT CARD
+============================================================ */
+.achievement-card {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+  padding: 1rem 1.4rem 1rem 1rem;
+  min-width: 260px;
+  transition: transform .3s ease, box-shadow .3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.achievement-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.03) 0%, transparent 60%);
+  pointer-events: none;
+}
+.achievement-card:hover { transform: translateY(-4px); }
+
+/* Medal circle */
+.achievement-medal {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+
+/* Spinning neon ring */
+.achievement-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  animation: spinRing 3s linear infinite;
+}
+.achievement-medal--cs2 .achievement-ring {
+  border-image: conic-gradient(#555, #999, #666, #222, #555) 1;
+  /* fallback for border-image on border-radius: use box trick */
+  border: none;
+  background: conic-gradient(#555, #999, #666, #222, #555) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  border: 2.5px solid transparent;
+}
+.achievement-medal--hunter .achievement-ring {
+  border: none;
+  background: conic-gradient(#ccaa00, #ffdd44, #cc9900, #665500, #ccaa00) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  border: 2.5px solid transparent;
+}
+@keyframes spinRing {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Icon circle */
+.achievement-icon-wrap {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(10,10,20,.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+.achievement-icon-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+/* Glow pulse behind medal */
+.achievement-glow {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  filter: blur(12px);
+  opacity: .5;
+  animation: glowPulse 2.2s ease-in-out infinite;
+  z-index: -1;
+}
+.achievement-glow--cs2    { background: radial-gradient(circle, #888888, transparent 70%); }
+.achievement-glow--hunter { background: radial-gradient(circle, #ffcc00, transparent 70%); }
+@keyframes glowPulse {
+  0%,100% { opacity: .3; transform: scale(.9); }
+  50%     { opacity: .7; transform: scale(1.15); }
+}
+
+/* Info column */
+.achievement-info {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  flex: 1;
+}
+.achievement-game {
+  font-size: .68rem;
+  color: var(--muted);
+  letter-spacing: .5px;
+}
+.achievement-rank {
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+.achievement-rank--cs2    { color: #aaaaaa; }
+.achievement-rank--hunter { color: #ffcc00; }
+
+/* Progress bar */
+.achievement-bar {
+  height: 4px;
+  background: rgba(255,255,255,.08);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: .2rem;
+}
+.achievement-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  animation: barGrow .9s ease-out forwards;
+  transform-origin: left;
+}
+.achievement-bar--cs2    { background: linear-gradient(90deg, #333, #999); }
+.achievement-bar--hunter { background: linear-gradient(90deg, #665500, #ffdd44); }
+@keyframes barGrow {
+  from { width: 0 !important; }
+}
+.achievement-bar-label {
+  font-size: .6rem;
+  color: rgba(255,255,255,.3);
+  letter-spacing: .5px;
+}
+
+@media (max-width: 500px) {
+  .ingame-ranks-row { flex-direction: column; align-items: center; }
+  .achievement-card { min-width: unset; width: 100%; max-width: 320px; }
+}
+
+/* ---- In-game ranks ---- */
+.ingame-ranks-section {
+  margin-top: 1.8rem;
+  opacity: 0;
+}
+.ingame-ranks-label {
+  font-size: .7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.ingame-ranks-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.ingame-rank-card {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: .8rem 1.3rem;
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  min-width: 240px;
+}
+.ingame-rank-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0,229,255,.25);
+  box-shadow: 0 8px 30px rgba(0,229,255,.1);
+}
+.ingame-rank-game-img {
+  width: 72px; height: 40px;
+  object-fit: cover; border-radius: 8px; flex-shrink: 0;
+}
+.ingame-rank-info { display: flex; flex-direction: column; gap: .35rem; }
+.ingame-rank-game { font-size: .72rem; color: var(--muted); letter-spacing: .5px; }
+.ingame-rank-badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .78rem; font-weight: 700; letter-spacing: .5px;
+  padding: .2rem .7rem; border-radius: 50px;
+}
+.cs2-rank     { background: rgba(100,180,255,.1); color: #82c4ff; border: 1px solid rgba(100,180,255,.25); }
+.hunter-rank  { background: rgba(0,200,100,.1);   color: #00e676; border: 1px solid rgba(0,200,100,.25); }
+.rank-medal   { width: 20px; height: 20px; object-fit: contain; }
+.rank-star    { font-size: 1rem; }
+
+/* ============================================================
+   SPOTLIGHT LAYOUT
+   — Spotlight (active) card: full width, tall
+   — Side cards: small row below
+   — Each card: NEON FRAME border
+============================================================ */
+.games-spotlight {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* ---- NEON FRAME base for all cards ---- */
+.gcard {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  opacity: 0;
+  /* Animated neon border via pseudo gradient */
+  padding: 2px; /* space for the neon border */
+  background: var(--neon-grad, linear-gradient(135deg, #ff2d78, #00e5ff));
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease;
+}
+.gcard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: var(--neon-grad, linear-gradient(135deg, #ff2d78, #00e5ff));
+  z-index: 0;
+  opacity: .9;
+  transition: opacity .3s ease;
+}
+.gcard-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: 20px;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+.gcard:hover { transform: translateY(-6px) scale(1.015); }
+
+/* Per-game neon color */
+.gcard--re      { --neon-grad: linear-gradient(135deg,#8b0000,#ff2d2d,#8b0000); }
+.gcard--re:hover      { box-shadow: 0 20px 60px rgba(255,45,45,.4); }
+.gcard--s58     { --neon-grad: linear-gradient(135deg,#1a0000,#cc1111,#550000); }
+.gcard--s58:hover     { box-shadow: 0 20px 60px rgba(200,20,20,.4); }
+.gcard--sl      { --neon-grad: linear-gradient(135deg,#3300aa,#bf00ff,#3300aa); }
+.gcard--sl:hover      { box-shadow: 0 20px 60px rgba(191,0,255,.4); }
+.gcard--swtd    { --neon-grad: linear-gradient(135deg,#003366,#00e5ff,#003366); }
+.gcard--swtd:hover    { box-shadow: 0 20px 60px rgba(0,229,255,.35); }
+.gcard--pp      { --neon-grad: linear-gradient(135deg,#660066,#ff00cc,#660066); }
+.gcard--pp:hover      { box-shadow: 0 20px 60px rgba(255,0,200,.4); }
+.gcard--fn      { --neon-grad: linear-gradient(135deg,#333,#666,#333); }
+.gcard--fn      { filter: saturate(.5); }
+.gcard--fn:hover      { box-shadow: 0 16px 40px rgba(150,150,150,.2); filter: saturate(.7); }
+
+/* ============================================================
+   SPOTLIGHT CARD (main — top, full width)
+============================================================ */
+.gcard--spotlight {
+  width: 100%;
+}
+.gcard--spotlight .gcard-inner {
+  height: 460px;
+}
+
+/* Background image */
+.gc-bg {
+  position: absolute; inset: 0;
+  z-index: 0;
+}
+.gc-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  display: block;
+  transition: transform .7s ease;
+}
+.gcard:hover .gc-bg img { transform: scale(1.06); }
+
+/* Dark vignette — bottom half */
+.gc-vignette {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    transparent 30%,
+    rgba(5,5,12,.5) 60%,
+    rgba(5,5,12,.92) 100%
+  );
+}
+
+/* Spotlight info — bottom of card */
+.gc-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 2;
+  padding: 2rem 2.4rem;
+}
+.gc-pills {
+  display: flex; gap: .5rem; flex-wrap: wrap;
+  margin-bottom: .7rem;
+}
+.gc-genre {
+  font-size: .62rem; letter-spacing: 1px; font-weight: 600;
+  text-transform: uppercase; padding: .22rem .65rem;
+  border-radius: 50px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  color: var(--muted);
+}
+.gc-status.played  { font-size:.62rem; font-weight:700; padding:.22rem .65rem; border-radius:50px; text-transform:uppercase; background:rgba(0,200,100,.12); color:#00e676; border:1px solid rgba(0,200,100,.25); }
+.gc-status.disliked{ font-size:.62rem; font-weight:700; padding:.22rem .65rem; border-radius:50px; text-transform:uppercase; background:rgba(120,120,120,.12); color:#888; border:1px solid rgba(150,150,150,.2); }
+
+.gc-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: .3rem;
+}
+.gc-sub {
+  font-size: .75rem; color: var(--cyan);
+  letter-spacing: .5px; margin-bottom: .6rem;
+}
+.gc-desc {
+  font-size: .86rem; color: rgba(200,200,220,.8);
+  line-height: 1.6; max-width: 620px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: .8rem;
+}
+.gc-footer {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; gap: .5rem;
+}
+.gc-plat { font-size: .75rem; color: var(--muted); }
+.gc-stars { display:flex; align-items:center; gap:.25rem; }
+.star-fill  { color: #ffd700; font-size: 1rem; letter-spacing: 1px; }
+.star-empty { color: rgba(255,215,0,.25); font-size: 1rem; letter-spacing: 1px; }
+.star-num   { font-size: .75rem; color: #ffd700; font-weight: 700; margin-left: .3rem; }
+.gc-visit {
+  font-size: .68rem; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--white); background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  padding: .3rem .9rem; border-radius: 50px;
+  transition: background .25s ease;
+}
+.gcard:hover .gc-visit { background: rgba(255,255,255,.22); }
+
+/* ============================================================
+   SIDE CARDS ROW (small grid — 5 cards)
+============================================================ */
+.games-side-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.gcard--side .gcard-inner {
+  height: 200px;
+}
+
+/* Side card info — full overlay on hover */
+.gc-side-info {
+  position: absolute; inset: 0; z-index: 2;
+  padding: .9rem 1rem;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(to top, rgba(5,5,12,.88) 40%, transparent 100%);
+  transition: background .3s ease;
+}
+.gcard--side:hover .gc-side-info {
+  background: linear-gradient(to top, rgba(5,5,12,.96) 60%, rgba(5,5,12,.3) 100%);
+}
+.gc-side-title {
+  font-family: var(--font-display);
+  font-size: clamp(.7rem, 1.2vw, .9rem);
+  color: var(--white); margin-bottom: .25rem;
+  line-height: 1.2;
+}
+.gc-side-sub {
+  font-size: .6rem; color: var(--cyan);
+  letter-spacing: .3px; margin-bottom: .3rem;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.gcard--side:hover .gc-side-sub {
+  opacity: 1; transform: translateY(0);
+}
+.gc-side-stars {
+  display: flex; align-items: center; gap: .2rem;
+}
+.gc-side-stars .star-fill  { font-size: .7rem; }
+.gc-side-stars .star-empty { font-size: .7rem; }
+.gc-side-stars .star-num   { font-size: .65rem; }
+
+/* Active/selected side card glow pulse */
+.gcard--side.is-active {
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 900px) {
+  .games-side-row { grid-template-columns: repeat(3, 1fr); }
+  .gcard--spotlight .gcard-inner { height: 360px; }
+}
+@media (max-width: 600px) {
+  .games-side-row { grid-template-columns: repeat(2, 1fr); }
+  .gcard--spotlight .gcard-inner { height: 280px; }
+  .gc-info { padding: 1.2rem 1.4rem; }
+  .gc-title { font-size: 1.2rem; }
+  .gc-desc { display: none; }
+  .ingame-rank-card { min-width: unset; width: 100%; }
+}
+@media (max-width: 420px) {
+  .games-side-row { grid-template-columns: repeat(2, 1fr); }
+  .gcard--side .gcard-inner { height: 150px; }
+}

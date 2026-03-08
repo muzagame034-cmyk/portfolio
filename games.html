@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — O'yinlar</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="games.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    window.GALAXY_CONFIG = {
+      entryX:0, entryY:0, entryZ:28,
+      startX:0, startY:1, startZ:5.5,
+      targetX:0, targetY:1, targetZ:5.5,
+    };
+  </script>
+</head>
+<body>
+  <div id="loader">
+    <div class="loader-text">Yuklanmoqda...</div>
+    <div class="loader-line-wrap"><div class="loader-line-fill"></div></div>
+  </div>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="grain"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="wrapper">
+    <nav id="navbar">
+      <a class="nav-logo" href="index.html">✦ Portfolio</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Bosh sahifa</a></li>
+        <li><a href="about.html">Men haqimda</a></li>
+        <li><a href="projects.html">Loyihalar</a></li>
+        <li><a href="games.html">O'yinlar</a></li>
+        <li><a href="contact.html">Aloqa</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <section id="games">
+      <div class="page-header">
+        <p class="section-tag">O'yinlar</p>
+        <h2 class="page-title">O'ynagan <span style="color:var(--pink)">O'yinlarim</span></h2>
+
+        <div class="game-ranks">
+          <div class="rank-badge rank-horror"><span class="rank-icon">👻</span><span>Horror Fan</span></div>
+          <div class="rank-badge rank-puzzle"><span class="rank-icon">🧩</span><span>Puzzle Master</span></div>
+          <div class="rank-badge rank-indie"><span class="rank-icon">🎮</span><span>Indie Explorer</span></div>
+          <div class="rank-badge rank-casual"><span class="rank-icon">⚡</span><span>Casual Gamer</span></div>
+        </div>
+
+        <div class="ingame-ranks-section">
+          <p class="ingame-ranks-label">🏆 O'yin ichidagi ranklar</p>
+          <div class="ingame-ranks-row">
+
+            <!-- CS2 Achievement -->
+            <div class="achievement-card">
+              <div class="achievement-medal achievement-medal--cs2">
+                <div class="achievement-ring"></div>
+                <div class="achievement-icon-wrap">
+                  <img src="cs2.jpg" alt="CS2" class="achievement-game-icon"/>
+                </div>
+                <div class="achievement-glow achievement-glow--cs2"></div>
+              </div>
+              <div class="achievement-info">
+                <span class="achievement-game">Counter-Strike 2</span>
+                <span class="achievement-rank achievement-rank--cs2">⚫ No Prime</span>
+                <div class="achievement-bar">
+                  <div class="achievement-bar-fill achievement-bar--cs2" style="width:12%"></div>
+                </div>
+                <span class="achievement-bar-label">No Prime / Prime Status</span>
+              </div>
+            </div>
+
+            <!-- theHunter Achievement -->
+            <div class="achievement-card">
+              <div class="achievement-medal achievement-medal--hunter">
+                <div class="achievement-ring"></div>
+                <div class="achievement-icon-wrap achievement-icon-wrap--hunter">
+                  🌿
+                </div>
+                <div class="achievement-glow achievement-glow--hunter"></div>
+              </div>
+              <div class="achievement-info">
+                <span class="achievement-game">theHunter: Call of the Wild</span>
+                <span class="achievement-rank achievement-rank--hunter">🟡 Medium Rank</span>
+                <div class="achievement-bar">
+                  <div class="achievement-bar-fill achievement-bar--hunter" style="width:45%"></div>
+                </div>
+                <span class="achievement-bar-label">Medium / Diamond</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SPOTLIGHT LAYOUT ===== -->
+      <div class="games-spotlight">
+
+        <!-- SPOTLIGHT — Resident Evil (default active) -->
+        <a class="gcard gcard--re gcard--spotlight" id="spotlight-card"
+           href="https://www.igdb.com/games/resident-evil" target="_blank" rel="noopener">
+          <div class="gcard-inner">
+            <div class="gc-bg">
+              <img id="spotlight-img"
+                   src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/952060/header.jpg"
+                   onerror="this.src='https://placehold.co/1200x460/1a0010/ff2d78?text=Resident+Evil'"
+                   alt="Resident Evil"/>
+            </div>
+            <div class="gc-vignette"></div>
+            <div class="gc-info">
+              <div class="gc-pills">
+                <span class="gc-genre" id="sp-genre">🧟 Survival Horror</span>
+                <span class="gc-status played" id="sp-status">✅ O'yinalgan</span>
+              </div>
+              <h3 class="gc-title" id="sp-title">Resident Evil</h3>
+              <p class="gc-sub"   id="sp-sub">1-seriyadan 3-chigacha</p>
+              <p class="gc-desc"  id="sp-desc">Raccoon City va uning atrofidagi dahshat — har seriyada yangi qo'rquv. Klassik survival horror janrining oltin standartlari.</p>
+              <div class="gc-footer">
+                <span class="gc-plat" id="sp-plat">🖥️ PC</span>
+                <div class="gc-stars" id="sp-stars">
+                  <span class="star-fill">★★★★</span><span class="star-empty">★</span>
+                  <span class="star-num">8.8 / 10</span>
+                </div>
+                <span class="gc-visit">Batafsil →</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- SIDE CARDS ROW -->
+        <div class="games-side-row">
+
+          <!-- Resident Evil -->
+          <div class="gcard gcard--re gcard--side is-active" data-idx="0"
+               data-img="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/952060/header.jpg"
+               data-fallback="https://placehold.co/1200x460/1a0010/ff2d78?text=Resident+Evil"
+               data-href="https://www.igdb.com/games/resident-evil"
+               data-genre="🧟 Survival Horror" data-status="played" data-status-txt="✅ O'yinalgan"
+               data-title="Resident Evil" data-sub="1-seriyadan 3-chigacha"
+               data-desc="Raccoon City va uning atrofidagi dahshat — har seriyada yangi qo'rquv. Klassik survival horror janrining oltin standartlari."
+               data-plat="🖥️ PC" data-stars="★★★★" data-empty="★" data-rating="8.8 / 10"
+               data-neon="linear-gradient(135deg,#8b0000,#ff2d2d,#8b0000)"
+               data-glow="rgba(255,45,45,.4)">
+            <div class="gcard-inner">
+              <div class="gc-bg">
+                <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/952060/header.jpg"
+                     onerror="this.src='https://placehold.co/300x200/1a0010/ff2d78?text=RE'"
+                     alt="RE" loading="lazy"/>
+              </div>
+              <div class="gc-vignette"></div>
+              <div class="gc-side-info">
+                <p class="gc-side-sub">Horror Klassik</p>
+                <h4 class="gc-side-title">Resident Evil</h4>
+                <div class="gc-side-stars">
+                  <span class="star-fill">★★★★</span><span class="star-empty">★</span>
+                  <span class="star-num">8.8</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summer of 58 -->
+          <div class="gcard gcard--s58 gcard--side" data-idx="1"
+               data-img="summer58.png"
+               data-fallback="https://placehold.co/1200x460/0a0000/cc1111?text=Summer+of+58"
+               data-href="https://store.steampowered.com/app/1615380/"
+               data-genre="🏕️ Indie Horror" data-status="played" data-status-txt="✅ O'yinalgan"
+               data-title="Summer of 58" data-sub="Sovet davri pioner lageri"
+               data-desc="Tashlandiq sovet pioner lagerida g'ayritabiiy voqealar — qo'rqinchli atmosfera va tarixiy estetika. Indie qo'rquv janrining yaxshi namunasi."
+               data-plat="🖥️ PC" data-stars="★★★★" data-empty="★" data-rating="8.0 / 10"
+               data-neon="linear-gradient(135deg,#1a0000,#cc1111,#550000)"
+               data-glow="rgba(200,20,20,.4)">
+            <div class="gcard-inner">
+              <div class="gc-bg">
+                <img src="summer58.png" alt="Summer of 58" loading="lazy"/>
+              </div>
+              <div class="gc-vignette"></div>
+              <div class="gc-side-info">
+                <p class="gc-side-sub">Indie Horror</p>
+                <h4 class="gc-side-title">Summer of 58</h4>
+                <div class="gc-side-stars">
+                  <span class="star-fill">★★★★</span><span class="star-empty">★</span>
+                  <span class="star-num">8.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Superliminal -->
+          <div class="gcard gcard--sl gcard--side" data-idx="2"
+               data-img="superliminal.jpg"
+               data-fallback="https://placehold.co/1200x460/1a0044/bf00ff?text=Superliminal"
+               data-href="https://store.steampowered.com/app/1046250/"
+               data-genre="🔮 Puzzle" data-status="played" data-status-txt="✅ O'yinalgan"
+               data-title="Superliminal" data-sub="Perspektiva o'yini"
+               data-desc="Ob'ektlarni ko'rganingizcha kattalashtirish va kichraytirish — perspektiva asosidagi jumboqlar miyani burib tashlaydi. Tushingizda ham o'ylaysiz!"
+               data-plat="🖥️ PC" data-stars="★★★★★" data-empty="" data-rating="9.0 / 10"
+               data-neon="linear-gradient(135deg,#3300aa,#bf00ff,#3300aa)"
+               data-glow="rgba(191,0,255,.4)">
+            <div class="gcard-inner">
+              <div class="gc-bg">
+                <img src="superliminal.jpg" alt="Superliminal" loading="lazy"/>
+              </div>
+              <div class="gc-vignette"></div>
+              <div class="gc-side-info">
+                <p class="gc-side-sub">Puzzle</p>
+                <h4 class="gc-side-title">Superliminal</h4>
+                <div class="gc-side-stars">
+                  <span class="star-fill">★★★★★</span>
+                  <span class="star-num">9.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Still Wakes the Deep -->
+          <div class="gcard gcard--swtd gcard--side" data-idx="3"
+               data-img="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1622910/capsule_616x353.jpg"
+               data-fallback="https://placehold.co/1200x460/000820/00e5ff?text=Still+Wakes"
+               data-href="https://store.steampowered.com/app/1622910/"
+               data-genre="🌊 Walking Horror" data-status="played" data-status-txt="✅ O'yinalgan"
+               data-title="Still Wakes the Deep" data-sub="Neft platformasidagi dahshat"
+               data-desc="Shimoliy dengizda neft platformasida g'ayritabiiy voqealar. Hissiy, qo'rqinchli va atmosferali — Shotlandiya aksenti bilan birga unutilmas tajriba."
+               data-plat="🖥️ PC" data-stars="★★★★" data-empty="★" data-rating="8.5 / 10"
+               data-neon="linear-gradient(135deg,#003366,#00e5ff,#003366)"
+               data-glow="rgba(0,229,255,.35)">
+            <div class="gcard-inner">
+              <div class="gc-bg">
+                <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1622910/capsule_616x353.jpg"
+                     onerror="this.src='https://placehold.co/300x200/000820/00e5ff?text=SWTD'"
+                     alt="Still Wakes" loading="lazy"/>
+              </div>
+              <div class="gc-vignette"></div>
+              <div class="gc-side-info">
+                <p class="gc-side-sub">Walking Horror</p>
+                <h4 class="gc-side-title">Still Wakes the Deep</h4>
+                <div class="gc-side-stars">
+                  <span class="star-fill">★★★★</span><span class="star-empty">★</span>
+                  <span class="star-num">8.5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Poppy Playtime -->
+          <div class="gcard gcard--pp gcard--side" data-idx="4"
+               data-img="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1721470/capsule_616x353.jpg"
+               data-fallback="https://placehold.co/1200x460/1a0028/ff00cc?text=Poppy"
+               data-href="https://store.steampowered.com/app/1721470/"
+               data-genre="🧸 Horror" data-status="played" data-status-txt="✅ O'yinalgan"
+               data-title="Poppy Playtime" data-sub="1-seriya — Huggy Wuggy"
+               data-desc="Tashlandiq o'yinchoq zavodida Huggy Wuggy'dan qochish — GrabPack mexanikasi qiziqarli va o'ziga xos. Kalta lekin yaxshi boshlanish."
+               data-plat="🖥️ PC" data-stars="★★★★" data-empty="★" data-rating="8.0 / 10"
+               data-neon="linear-gradient(135deg,#660066,#ff00cc,#660066)"
+               data-glow="rgba(255,0,200,.4)">
+            <div class="gcard-inner">
+              <div class="gc-bg">
+                <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1721470/capsule_616x353.jpg"
+                     onerror="this.src='https://placehold.co/300x200/1a0028/ff00cc?text=PP'"
+                     alt="Poppy Playtime" loading="lazy"/>
+              </div>
+              <div class="gc-vignette"></div>
+              <div class="gc-side-info">
+                <p class="gc-side-sub">Horror</p>
+                <h4 class="gc-side-title">Poppy Playtime</h4>
+                <div class="gc-side-stars">
+                  <span class="star-fill">★★★★</span><span class="star-empty">★</span>
+                  <span class="star-num">8.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fortnite -->
+          <div class="gcard gcard--fn gcard--side" data-idx="5"
+               data-img="https://cdn2.unrealengine.com/social-image-chapter4-s3-3840x2160-d35912cc25ad.jpg"
+               data-fallback="https://placehold.co/1200x460/101010/aaaaaa?text=Fortnite"
+               data-href="https://www.fortnite.com/"
+               data-genre="🔫 Battle Royale" data-status="disliked" data-status-txt="😐 Uncha yoqmagan"
+               data-title="Fortnite" data-sub="O'yinab ko'rdim..."
+               data-desc="Battle royale janri qiziqarli, ammo grafika stili va qurilish mexanikasi men uchun emas. Bir marta o'yinab ko'rdim — ikkinchi marta o'tirmaganman."
+               data-plat="🖥️ PC" data-stars="★★★" data-empty="★★" data-rating="5.0 / 10"
+               data-neon="linear-gradient(135deg,#333,#666,#333)"
+               data-glow="rgba(150,150,150,.2)">
+            <div class="gcard-inner">
+              <div class="gc-bg">
+                <img src="https://cdn2.unrealengine.com/social-image-chapter4-s3-3840x2160-d35912cc25ad.jpg"
+                     onerror="this.src='https://placehold.co/300x200/101010/aaa?text=Fortnite'"
+                     alt="Fortnite" loading="lazy"/>
+              </div>
+              <div class="gc-vignette"></div>
+              <div class="gc-side-info">
+                <p class="gc-side-sub">Battle Royale</p>
+                <h4 class="gc-side-title">Fortnite</h4>
+                <div class="gc-side-stars">
+                  <span class="star-fill">★★★</span><span class="star-empty">★★</span>
+                  <span class="star-num">5.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /games-side-row -->
+      </div><!-- /games-spotlight -->
+    </section>
+
+    <footer>
+      <p>© 2025 <span>Portfolio</span> — Fikrlash bilan yaratilgan! 🚀</p>
+    </footer>
+  </div>
+
+  <script src="galaxy.js"></script>
+  <script src="main.js"></script>
+  <script>
+  // Spotlight interactivity
+  const spotCard  = document.getElementById('spotlight-card');
+  const spotImg   = document.getElementById('spotlight-img');
+  const spGenre   = document.getElementById('sp-genre');
+  const spStatus  = document.getElementById('sp-status');
+  const spTitle   = document.getElementById('sp-title');
+  const spSub     = document.getElementById('sp-sub');
+  const spDesc    = document.getElementById('sp-desc');
+  const spPlat    = document.getElementById('sp-plat');
+  const spStars   = document.getElementById('sp-stars');
+  const sideCards = document.querySelectorAll('.gcard--side');
+
+  function activateCard(el) {
+    // Remove active from all
+    sideCards.forEach(c => c.classList.remove('is-active'));
+    el.classList.add('is-active');
+
+    // Read data
+    const d = el.dataset;
+
+    // Update spotlight image with fade
+    spotImg.style.opacity = '0';
+    setTimeout(() => {
+      spotImg.src = d.img;
+      spotImg.onerror = () => { spotImg.src = d.fallback; };
+      spotImg.style.opacity = '1';
+    }, 180);
+
+    // Update spotlight neon color
+    spotCard.style.setProperty('--neon-grad', d.neon);
+    spotCard.style.boxShadow = '';
+
+    // Update href
+    spotCard.href = d.href;
+
+    // Update text
+    spGenre.textContent  = d.genre;
+    spStatus.textContent = d.statusTxt;
+    spStatus.className   = 'gc-status ' + d.status;
+    spTitle.textContent  = d.title;
+    spSub.textContent    = d.sub;
+    spDesc.textContent   = d.desc;
+    spPlat.textContent   = d.plat;
+    spStars.innerHTML    =
+      `<span class="star-fill">${d.stars}</span>` +
+      (d.empty ? `<span class="star-empty">${d.empty}</span>` : '') +
+      `<span class="star-num">${d.rating}</span>`;
+
+    // GSAP spotlight entrance
+    if (typeof gsap !== 'undefined') {
+      gsap.fromTo('#spotlight-card .gc-info',
+        { y: 20, opacity: 0 },
+        { y: 0,  opacity: 1, duration: .5, ease: 'power2.out' }
+      );
+    }
+  }
+
+  sideCards.forEach(card => {
+    card.addEventListener('click', e => {
+      e.preventDefault();
+      activateCard(card);
+    });
+    // Also open link on double-click
+    card.addEventListener('dblclick', () => {
+      window.open(card.dataset.href, '_blank');
+    });
+  });
+
+  // Spotlight image fade transition
+  spotImg.style.transition = 'opacity .18s ease';
+
+  function initPageAnimations() {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.fromTo('.section-tag',  { opacity:0, y:20 }, { opacity:1, y:0, duration:.7, delay:.3 });
+    gsap.fromTo('.page-title',   { opacity:0, y:40 }, { opacity:1, y:0, duration:.9, delay:.4 });
+    gsap.fromTo('.rank-badge',   { opacity:0, scale:.8 }, { opacity:1, scale:1, duration:.5, stagger:.1, delay:.6 });
+    gsap.fromTo('.ingame-ranks-section', { opacity:0, y:30 }, { opacity:1, y:0, duration:.7, delay:.9 });
+    gsap.fromTo('.gcard--spotlight', { opacity:0, y:50, scale:.97 }, { opacity:1, y:0, scale:1, duration:.9, delay:.5 });
+    gsap.fromTo('.gcard--side',  { opacity:0, y:40 }, { opacity:1, y:0, duration:.6, stagger:.08, delay:.7 });
+  }
+  </script>
+  <!-- ===== MUSIC PLAYER ===== -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <div id="music-player">
+    <div class="music-tab" id="musicTab" title="Musiqa">
+      <div class="music-bars">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="music-tab-icon">🎵</span>
+      <span class="music-tab-label">Music</span>
+    </div>
+    <div class="music-panel">
+      <div class="music-panel-title">Moog City 2</div>
+      <div class="music-panel-artist">♪ Minecraft Volume Beta</div>
+      <div class="music-progress-wrap" id="progressWrap" style="cursor:pointer">
+        <div class="music-progress-fill" id="musicProgress"></div>
+      </div>
+      <div class="music-controls">
+        <button class="music-btn" id="musicPlayBtn">▶</button>
+        <div class="music-vol-wrap">
+          <span class="music-vol-icon">🔈</span>
+          <input type="range" class="music-vol-slider" id="musicVol" min="0" max="100" value="40"/>
+          <span class="music-vol-icon">🔊</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    const audio    = document.getElementById('bgAudio');
+    const playerEl = document.getElementById('music-player');
+    const tabEl    = document.getElementById('musicTab');
+    const playBtn  = document.getElementById('musicPlayBtn');
+    const volSlider= document.getElementById('musicVol');
+    const progress = document.getElementById('musicProgress');
+    const progWrap = document.getElementById('progressWrap');
+
+    audio.volume = 0.4;
+    let playing = false;
+
+    function togglePlay() {
+      if (playing) {
+        audio.pause();
+        playing = false;
+        playerEl.classList.remove('playing');
+        playBtn.textContent = '▶';
+      } else {
+        audio.play().then(() => {
+          playing = true;
+          playerEl.classList.add('playing');
+          playBtn.textContent = '⏸';
+        }).catch(()=>{});
+      }
+    }
+
+    tabEl.addEventListener('click', togglePlay);
+    playBtn.addEventListener('click', function(e){ e.stopPropagation(); togglePlay(); });
+
+    volSlider.addEventListener('input', function(){
+      audio.volume = parseInt(this.value) / 100;
+    });
+
+    // Progress bar
+    audio.addEventListener('timeupdate', function(){
+      if (audio.duration) {
+        progress.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      }
+    });
+
+    // Click on progress bar — seek
+    progWrap.addEventListener('click', function(e){
+      const rect = progWrap.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      if (audio.duration) audio.currentTime = ratio * audio.duration;
+    });
+  })();
+  </script>
+</body>

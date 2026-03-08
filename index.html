@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Bosh Sahifa</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nabla&family=Rubik+Dirt&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    window.GALAXY_CONFIG = {
+      entryX:0, entryY:8, entryZ:14,
+      startX:1.5, startY:3.5, startZ:7,
+      targetX:1.5, targetY:3.5, targetZ:7,
+    };
+  </script>
+</head>
+<body>
+
+  <div id="loader">
+    <div class="loader-text">Yuklanmoqda...</div>
+    <div class="loader-line-wrap"><div class="loader-line-fill"></div></div>
+  </div>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="grain"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="wrapper">
+    <nav id="navbar">
+      <a class="nav-logo" href="index.html">✦ Portfolio</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Bosh sahifa</a></li>
+        <li><a href="about.html">Men haqimda</a></li>
+        <li><a href="projects.html">Loyihalar</a></li>
+        <li><a href="games.html">O'yinlar</a></li>
+        <li><a href="contact.html">Aloqa</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- ===================== HERO ===================== -->
+    <section id="home">
+      <div class="home-inner">
+        <p class="hero-eyebrow">Junior Dasturchi</p>
+        <h1 class="hero-title">Oddiy fikrlarni kuchli<br/>raqamli mahsulotlarga<br/>aylantirish mumkin!</h1>
+        <p class="hero-sub">
+          Kod yozish — bu shunchaki instruktsiyalar emas,<br/>
+          bu yangi olamlarni yaratish san'ati.
+        </p>
+        <div class="hero-cta">
+          <a href="projects.html" class="btn btn-primary" data-hover>Loyihalarni ko'rish →</a>
+          <a href="about.html"    class="btn btn-outline"  data-hover>Men haqimda</a>
+          <a href="contact.html"  class="btn btn-outline"  data-hover>Bog'lanish</a>
+        </div>
+      </div>
+      <div class="scroll-hint" id="scrollHint">
+        <div class="scroll-arrow"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ===================== TECH TICKER ===================== -->
+    <div class="tech-ticker" id="techTicker">
+      <div class="tech-ticker-inner">
+        <span>JavaScript</span><span>React</span><span>Three.js</span>
+        <span>Node.js</span><span>GSAP</span><span>Python</span>
+        <span>TypeScript</span><span>WebGL</span><span>PostgreSQL</span>
+        <span>CSS / SCSS</span><span>Git</span><span>Figma</span>
+        <span>JavaScript</span><span>React</span><span>Three.js</span>
+        <span>Node.js</span><span>GSAP</span><span>Python</span>
+        <span>TypeScript</span><span>WebGL</span><span>PostgreSQL</span>
+        <span>CSS / SCSS</span><span>Git</span><span>Figma</span>
+      </div>
+    </div>
+
+    <!-- ===================== FEATURES ===================== -->
+    <section id="features">
+      <div class="features-heading">
+        <p class="section-tag" style="text-align:center">Nima qila olaman</p>
+        <h2>Mening <span style="color:var(--cyan)">Kuchli Tomonlarim</span></h2>
+      </div>
+      <div class="features-grid features-grid--3">
+        <div class="feature-card feature-card--big" data-hover>
+          <div class="feature-img-wrap">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="feature-img"/>
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS" class="feature-img"/>
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" class="feature-img"/>
+          </div>
+          <h3>Frontend</h3>
+          <p>React, Next.js va GSAP yordamida tez yuklanadigan, silliq animatsiyali va foydalanuvchi uchun qulay interfeyslar yarataman. Har bir piksel muhim — estetika va ishlash tezligi birga ketadi.</p>
+          <div class="feature-tags">
+            <span>React</span><span>Next.js</span><span>GSAP</span><span>Tailwind</span>
+          </div>
+        </div>
+        <div class="feature-card feature-card--big" data-hover>
+          <div class="feature-img-wrap">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node" class="feature-img"/>
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="feature-img"/>
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express" class="feature-img" style="filter:invert(1)"/>
+          </div>
+          <h3>Backend</h3>
+          <p>Node.js va Python bilan tez, xavfsiz va miqyoslanadigan API va server logikasi quraman. Ma'lumotlar oqimini optimizatsiya qilish va real-time tizimlar — mening yo'nalishim.</p>
+          <div class="feature-tags">
+            <span>Node.js</span><span>Python</span><span>REST API</span><span>Express</span>
+          </div>
+        </div>
+        <div class="feature-card feature-card--big" data-hover>
+          <div class="feature-img-wrap">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma" class="feature-img"/>
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" class="feature-img"/>
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg" alt="SCSS" class="feature-img"/>
+          </div>
+          <h3>UI / UX Dizayn</h3>
+          <p>Foydalanuvchi tajribasini birinchi o'ringa qo'yaman. Figma prototipidan tayyor kodgacha — har qadamda dizayn va funksionallik uyg'unligi. Oddiy interfeys — eng kuchli interfeys.</p>
+          <div class="feature-tags">
+            <span>Figma</span><span>UI Design</span><span>Prototyping</span><span>CSS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== JOURNEY ===================== -->
+    <section id="journey">
+      <div class="journey-heading">
+        <p class="section-tag" style="text-align:center">Mening Yo'lim</p>
+        <h2>Qanday <span style="color:var(--pink)">Boshladim</span></h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2023</div>
+          <h3 class="timeline-title">Birinchi "Hello, World!"</h3>
+          <p class="timeline-desc">HTML/CSS va JavaScript bilan tanishib, brauzerda birinchi veb-sahifamni yaratdim. Kod yozishning sehri shu yerda boshlandi.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2024</div>
+          <h3 class="timeline-title">Python & JavaScript Chuqurligi</h3>
+          <p class="timeline-desc">Python bilan dasturlash asoslarini mustahkamlab, JavaScript va React bilan frontend dunyosiga chuqurroq kirdim. GSAP animatsiyalarini o'rgandim.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2025</div>
+          <h3 class="timeline-title">Full-Stack & Real Loyihalar</h3>
+          <p class="timeline-desc">Node.js backend va ma'lumotlar bazalari bilan ishlashni o'rgandim. SolarShare kabi birinchi haqiqiy loyihamni yozib, foydalanuvchilarga etkazib berdim.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot timeline-dot--future"></div>
+          <div class="timeline-date" style="color:var(--pink)">2026</div>
+          <h3 class="timeline-title">Professional Daraja 🎯</h3>
+          <p class="timeline-desc">Birinchi professional ish joyiga ega bo'lish va open-source loyihalarga hissa qo'shish. Har kuni yangi texnologiyalar o'rganib, maqsad sari yurib bormoqdaman.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CURRENTLY ===================== -->
+    <section id="currently">
+      <div class="currently-heading">
+        <p class="section-tag" style="text-align:center">Hozirda</p>
+        <h2>Nimalar Bilan <span style="color:var(--cyan)">Shug'ullanmoqdaman</span><span class="blink">_</span></h2>
+      </div>
+      <div class="currently-grid">
+        <div class="currently-card" data-hover>
+          <div class="currently-card-img">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js" style="filter:invert(1)"/>
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS"/>
+          </div>
+          <div>
+            <h4>O'rganmoqda</h4>
+            <p>Next.js 14 va JavaScript chuqurligi — server components, SSR va zamonaviy web arxitekturasini o'rganmoqdaman.</p>
+          </div>
+        </div>
+        <div class="currently-card" data-hover>
+          <div class="currently-card-img">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React"/>
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node"/>
+          </div>
+          <div>
+            <h4>Qurayapman</h4>
+            <p>SolarShare — quyosh energiyasi bo'yicha ma'lumotlar va hisob-kitoblar platformasi ustida faol ishlayapman.</p>
+          </div>
+        </div>
+        <div class="currently-card" data-hover>
+          <div class="currently-card-img currently-card-img--game">
+            <img src="cs2.jpg" alt="CS2"/>
+          </div>
+          <div>
+            <h4>O'ynayapman</h4>
+            <p>CS2 — CS da o'ynayapman, taktika va jamoaviy o'yin orqali reaksiya tezligimni oshirmoqdaman.</p>
+          </div>
+        </div>
+        <div class="currently-card" data-hover>
+          <div class="currently-card-img">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" style="filter:invert(1)"/>
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn"/>
+          </div>
+          <div>
+            <h4>Maqsad</h4>
+            <p>2026 yil oxirigacha birinchi professional ish joyiga ega bo'lish va open-source loyihalarga hissa qo'shish.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 <span>Portfolio</span> — Fikrlash bilan yaratilgan! 🚀</p>
+    </footer>
+  </div>
+
+  <script src="galaxy.js"></script>
+  <script src="main.js"></script>
+  <script>
+    function initPageAnimations() {
+      gsap.registerPlugin(ScrollTrigger);
+      const tl = gsap.timeline({ defaults:{ ease:'power3.out' } });
+      tl.fromTo('.hero-eyebrow', { opacity:0, y:24 }, { opacity:1, y:0, duration:.8, delay:.4 })
+        .fromTo('.hero-title',   { opacity:0, y:55, filter:'blur(8px)' },
+                                  { opacity:1, y:0,  filter:'blur(0px)', duration:1.1 }, '-=.4')
+        .fromTo('.hero-sub',     { opacity:0, y:28 }, { opacity:1, y:0, duration:.8 }, '-=.5')
+        .fromTo('.hero-cta',     { opacity:0, y:24 }, { opacity:1, y:0, duration:.8 }, '-=.4')
+        .fromTo('#scrollHint',   { opacity:0        }, { opacity:1, duration:.8 }, '-=.2');
+
+      gsap.fromTo('#techTicker', { opacity:0, y:20 }, {
+        opacity:1, y:0, duration:.8,
+        scrollTrigger:{ trigger:'#techTicker', start:'top 90%' }
+      });
+      gsap.fromTo('#features h2', { opacity:0, y:40 }, {
+        opacity:1, y:0, duration:.9,
+        scrollTrigger:{ trigger:'#features', start:'top 78%' }
+      });
+      gsap.fromTo('.feature-card', { opacity:0, y:50, scale:.95 }, {
+        opacity:1, y:0, scale:1, duration:.75, stagger:.12,
+        scrollTrigger:{ trigger:'.features-grid', start:'top 82%' }
+      });
+      gsap.fromTo('#journey h2', { opacity:0, y:40 }, {
+        opacity:1, y:0, duration:.9,
+        scrollTrigger:{ trigger:'#journey', start:'top 78%' }
+      });
+      gsap.fromTo('.timeline-item', { opacity:0, x:-40 }, {
+        opacity:1, x:0, duration:.8, stagger:.18,
+        scrollTrigger:{ trigger:'.timeline', start:'top 82%' }
+      });
+      gsap.fromTo('#currently h2', { opacity:0, y:40 }, {
+        opacity:1, y:0, duration:.9,
+        scrollTrigger:{ trigger:'#currently', start:'top 78%' }
+      });
+      gsap.fromTo('.currently-card', { opacity:0, y:40, scale:.97 }, {
+        opacity:1, y:0, scale:1, duration:.75, stagger:.12,
+        scrollTrigger:{ trigger:'.currently-grid', start:'top 82%' }
+      });
+    }
+  </script>
+  <!-- ===== MUSIC PLAYER ===== -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <div id="music-player">
+    <div class="music-tab" id="musicTab" title="Musiqa">
+      <div class="music-bars">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="music-tab-icon">🎵</span>
+      <span class="music-tab-label">Music</span>
+    </div>
+    <div class="music-panel">
+      <div class="music-panel-title">Moog City 2</div>
+      <div class="music-panel-artist">♪ Minecraft Volume Beta</div>
+      <div class="music-progress-wrap" id="progressWrap" style="cursor:pointer">
+        <div class="music-progress-fill" id="musicProgress"></div>
+      </div>
+      <div class="music-controls">
+        <button class="music-btn" id="musicPlayBtn">▶</button>
+        <div class="music-vol-wrap">
+          <span class="music-vol-icon">🔈</span>
+          <input type="range" class="music-vol-slider" id="musicVol" min="0" max="100" value="40"/>
+          <span class="music-vol-icon">🔊</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    const audio    = document.getElementById('bgAudio');
+    const playerEl = document.getElementById('music-player');
+    const tabEl    = document.getElementById('musicTab');
+    const playBtn  = document.getElementById('musicPlayBtn');
+    const volSlider= document.getElementById('musicVol');
+    const progress = document.getElementById('musicProgress');
+    const progWrap = document.getElementById('progressWrap');
+
+    audio.volume = 0.4;
+    let playing = false;
+
+    function togglePlay() {
+      if (playing) {
+        audio.pause();
+        playing = false;
+        playerEl.classList.remove('playing');
+        playBtn.textContent = '▶';
+      } else {
+        audio.play().then(() => {
+          playing = true;
+          playerEl.classList.add('playing');
+          playBtn.textContent = '⏸';
+        }).catch(()=>{});
+      }
+    }
+
+    tabEl.addEventListener('click', togglePlay);
+    playBtn.addEventListener('click', function(e){ e.stopPropagation(); togglePlay(); });
+
+    volSlider.addEventListener('input', function(){
+      audio.volume = parseInt(this.value) / 100;
+    });
+
+    // Progress bar
+    audio.addEventListener('timeupdate', function(){
+      if (audio.duration) {
+        progress.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      }
+    });
+
+    // Click on progress bar — seek
+    progWrap.addEventListener('click', function(e){
+      const rect = progWrap.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      if (audio.duration) audio.currentTime = ratio * audio.duration;
+    });
+  })();
+  </script>
+</body>

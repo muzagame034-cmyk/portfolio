@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Loyihalar</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="cards.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    window.GALAXY_CONFIG = {
+      entryX:7, entryY:8, entryZ:16,
+      startX:3, startY:-2, startZ:9,
+      targetX:3, targetY:-2, targetZ:9,
+    };
+  </script>
+</head>
+<body>
+
+  <div id="loader">
+    <div class="loader-text">Yuklanmoqda...</div>
+    <div class="loader-line-wrap"><div class="loader-line-fill"></div></div>
+  </div>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="grain"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="wrapper">
+    <nav id="navbar">
+      <a class="nav-logo" href="index.html">✦ Portfolio</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Bosh sahifa</a></li>
+        <li><a href="about.html">Men haqimda</a></li>
+        <li><a href="projects.html">Loyihalar</a></li>
+        <li><a href="games.html">O'yinlar</a></li>
+        <li><a href="contact.html">Aloqa</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <section id="projects">
+      <div class="page-header">
+        <p class="section-tag">Loyihalar</p>
+        <h2 class="page-title">Tanlangan <span style="color:var(--cyan)">Ishlarim</span></h2>
+      </div>
+
+      <div class="cards-grid cards-grid--single">
+
+        <!-- SolarShare — featured big card -->
+        <div class="project-card project-card--featured">
+          <div class="project-featured-img">
+            <iframe
+              src="https://candid-cajeta-d22429.netlify.app/"
+              title="SolarShare preview"
+              loading="lazy"
+              sandbox="allow-scripts allow-same-origin"
+            ></iframe>
+            <div class="project-featured-overlay">
+              <a href="https://candid-cajeta-d22429.netlify.app/" target="_blank" class="project-visit-btn">
+                🔗 Saytga o'tish
+              </a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-badge">⭐ Asosiy Loyiha</div>
+            <h3 class="project-title">SolarShare</h3>
+            <p class="project-desc">Quyosh energiyasi bo'yicha ma'lumotlar, hisob-kitoblar va ulashish imkoniyatlarini beruvchi zamonaviy veb-platforma. Foydalanuvchilar quyosh panellaridan qanchalik foyda olishini real vaqtda ko'ra oladi.</p>
+            <div class="project-tags">
+              <span class="tag">React</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">CSS</span>
+            </div>
+            <div class="project-links">
+              <a href="https://candid-cajeta-d22429.netlify.app/" target="_blank" class="project-link">🔗 Demo</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- GitHub + Coming Soon -->
+      <div class="projects-coming-section">
+        <div class="projects-coming-label">
+          <span class="coming-line"></span>
+          <span class="coming-text">🚀 Tez kunda</span>
+          <span class="coming-line"></span>
+        </div>
+
+        <div class="coming-grid">
+
+          <div class="coming-card">
+            <div class="coming-card-top">
+              <span class="coming-icon">🤖</span>
+              <span class="coming-status-pill">⏳ Ishlanmoqda</span>
+            </div>
+            <h4 class="coming-title">Info-test-bot</h4>
+            <p class="coming-desc">Telegram bot — foydalanuvchilar bilan interaktiv muloqot, test va ma\'lumot berish imkoniyatlari.</p>
+            <div class="coming-tags">
+              <span class="tag">Python</span><span class="tag">Telegram API</span><span class="tag">Bot</span>
+            </div>
+            <a href="https://github.com/muzagame034-cmyk/Info-test-bot" target="_blank" class="coming-github-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.341-3.369-1.341-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+              GitHub\'da ko\'rish
+            </a>
+          </div>
+
+          </div>
+
+          <div class="coming-card coming-card--ghost">
+            <div class="coming-card-top">
+              <span class="coming-icon">💡</span>
+            </div>
+            <h4 class="coming-title">Keyingi loyiha...</h4>
+            <p class="coming-desc">Yangi g\'oya pishib kelmoqda. Tez orada bu yerda yangi loyiha paydo bo\'ladi.</p>
+            <div class="coming-dots"><span></span><span></span><span></span></div>
+          </div>
+
+        </div>
+
+        <a href="https://github.com/muzagame034-cmyk" target="_blank" class="github-profile-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.341-3.369-1.341-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          Barcha repositoriyalar — github.com/muzagame034-cmyk
+        </a>
+      </div>
+
+    </section>
+
+    <footer>
+      <p>© 2025 <span>Portfolio</span> — Fikrlash bilan yaratilgan! 🚀</p>
+    </footer>
+  </div>
+
+  <script src="galaxy.js"></script>
+  <script src="main.js"></script>
+  <script>
+    function initPageAnimations() {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.fromTo('.section-tag',  { opacity:0, y:20 }, { opacity:1, y:0, duration:.7, delay:.3 });
+      gsap.fromTo('.page-title',   { opacity:0, y:40 }, { opacity:1, y:0, duration:.9, delay:.4 });
+      gsap.fromTo('.project-card', { opacity:0, y:60 }, { opacity:1, y:0, duration:.9, ease:'power3.out', delay:.5 });
+      gsap.fromTo('.coming-card', { opacity:0, y:30 }, { opacity:1, y:0, duration:.6, stagger:.12, delay:.9 });
+      gsap.fromTo('.github-profile-btn', { opacity:0, y:20 }, { opacity:1, y:0, duration:.6, delay:1.2 });
+    }
+  </script>
+  <!-- ===== MUSIC PLAYER ===== -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <div id="music-player">
+    <div class="music-tab" id="musicTab" title="Musiqa">
+      <div class="music-bars">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="music-tab-icon">🎵</span>
+      <span class="music-tab-label">Music</span>
+    </div>
+    <div class="music-panel">
+      <div class="music-panel-title">Moog City 2</div>
+      <div class="music-panel-artist">♪ Minecraft Volume Beta</div>
+      <div class="music-progress-wrap" id="progressWrap" style="cursor:pointer">
+        <div class="music-progress-fill" id="musicProgress"></div>
+      </div>
+      <div class="music-controls">
+        <button class="music-btn" id="musicPlayBtn">▶</button>
+        <div class="music-vol-wrap">
+          <span class="music-vol-icon">🔈</span>
+          <input type="range" class="music-vol-slider" id="musicVol" min="0" max="100" value="40"/>
+          <span class="music-vol-icon">🔊</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    const audio    = document.getElementById('bgAudio');
+    const playerEl = document.getElementById('music-player');
+    const tabEl    = document.getElementById('musicTab');
+    const playBtn  = document.getElementById('musicPlayBtn');
+    const volSlider= document.getElementById('musicVol');
+    const progress = document.getElementById('musicProgress');
+    const progWrap = document.getElementById('progressWrap');
+
+    audio.volume = 0.4;
+    let playing = false;
+
+    function togglePlay() {
+      if (playing) {
+        audio.pause();
+        playing = false;
+        playerEl.classList.remove('playing');
+        playBtn.textContent = '▶';
+      } else {
+        audio.play().then(() => {
+          playing = true;
+          playerEl.classList.add('playing');
+          playBtn.textContent = '⏸';
+        }).catch(()=>{});
+      }
+    }
+
+    tabEl.addEventListener('click', togglePlay);
+    playBtn.addEventListener('click', function(e){ e.stopPropagation(); togglePlay(); });
+
+    volSlider.addEventListener('input', function(){
+      audio.volume = parseInt(this.value) / 100;
+    });
+
+    // Progress bar
+    audio.addEventListener('timeupdate', function(){
+      if (audio.duration) {
+        progress.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      }
+    });
+
+    // Click on progress bar — seek
+    progWrap.addEventListener('click', function(e){
+      const rect = progWrap.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      if (audio.duration) audio.currentTime = ratio * audio.duration;
+    });
+  })();
+  </script>
+</body>
